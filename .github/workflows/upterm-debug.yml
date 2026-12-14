@@ -1,0 +1,31 @@
+name: Kernel 6.6 Debug SSH
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ssh-debug:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout orchestration repo
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison flex libssl-dev libelf-dev libncurses-dev cpio lz4 zstd \
+            xz-utils curl wget zip unzip device-tree-compiler python3 kmod \
+            gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi git
+
+      - name: Fetch MT6768 6.6 sources + clang r510928
+        run: bash scripts/setup-sources.sh
+
+      - name: Start upterm SSH session
+        uses: owenthereal/action-upterm@v1
+        with:
+          wait-timeout-minutes: 60

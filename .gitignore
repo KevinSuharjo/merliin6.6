@@ -1,0 +1,6 @@
+/active/
+/tools/
+/out/
+logs/
+*.log
+__pycache__/
